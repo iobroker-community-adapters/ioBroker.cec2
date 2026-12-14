@@ -71,6 +71,7 @@ The physical address is fix for a device unless it is replugged into a different
 For every device there are the following states created:
 
 * info.active = device was seen recently and logical address should be correct
+* info.unreach = inverse of info.active (role `indicator.maintenance.unreach` for type detection)
 * info.cecVersion = should be 1.4, determines features
 * info.lastSeen = last message from device on CEC bus
 * info.logicalAddress = logical address as number
@@ -157,6 +158,7 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 - (Garfonso) Dependencies have been updated
 - (Garfonso) Adapter timers (setTimeout/setInterval) are used now, so timers are cleaned up on unload
 - (Garfonso) Type checking errors have been fixed
+- (Garfonso) State info.unreach with role indicator.maintenance.unreach has been added to all devices
 - (Garfonso) Translations have been converted to the short i18n format
 - (Garfonso) Fixed: button presses restarted the adapter, buttons are now held and repeated according to CEC spec
 - (Garfonso) Fixed: volume was parsed wrong, deck status was never parsed, power on/off did not work for logical addresses above 9

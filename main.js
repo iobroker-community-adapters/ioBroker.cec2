@@ -372,6 +372,7 @@ class CEC2 extends utils.Adapter {
         device.logicalAddress = logicalAddress;
         if (device.name !== 'Global') {
             await this.setStateAsync(buildId(device, stateDefinitions.active), active, true);
+            await this.setStateAsync(buildId(device, stateDefinitions.unreach), !active, true);
             await this.setStateAsync(buildId(device, stateDefinitions.logicalAddress), device.logicalAddress, true);
             await this.setStateAsync(
                 buildId(device, stateDefinitions.logicalAddressHex),
@@ -395,6 +396,7 @@ class CEC2 extends utils.Adapter {
         await this.createStateInDevice(device, stateDefinitions.logicalAddressHex);
         //set active:
         await this.createStateInDevice(device, stateDefinitions.active);
+        await this.createStateInDevice(device, stateDefinitions.unreach);
         //last seen:
         await this.createStateInDevice(device, stateDefinitions.lastSeen);
         //menu status:
@@ -756,6 +758,7 @@ class CEC2 extends utils.Adapter {
 
                 if (device.name !== 'Global') {
                     await this.setStateAsync(buildId(device, stateDefinitions.active), true, true);
+                    await this.setStateAsync(buildId(device, stateDefinitions.unreach), false, true);
                     await this.setStateAsync(buildId(device, stateDefinitions.lastSeen), Date.now(), true);
                 }
 
@@ -1007,6 +1010,7 @@ class CEC2 extends utils.Adapter {
                           commonName['zh-cn'] ||
                           existingDevice.name;
                 await this.setStateChangedAsync(buildId(name, stateDefinitions.active), false, true);
+                await this.setStateChangedAsync(buildId(name, stateDefinitions.unreach), true, true);
             }
             this.devices.push(existingDevice);
 
