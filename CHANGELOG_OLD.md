@@ -1,4 +1,9 @@
 # Older Changes
+## 0.0.8 (2021-02-14)
+* Switched from unmaintained dependency to own code to control cec-monitor binary.
+* Swtiched from event-stream to readline.
+* Probably fixed missed incomming events.
+
 ## 0.0.7 (2021-01-24)
 * fix warnings
 

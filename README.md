@@ -144,8 +144,7 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 	PLACEHOLDER for next version:
 	### __WORK IN PROGRESS__
 -->
-
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-19)
 - (mcm1957/copilot) BREAKING: Adapter requires node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 - (Garfonso) Fixed: button presses restarted the adapter, buttons are now held and repeated according to CEC spec
 - (Garfonso) Fixed: sending to the active source failed and restarted the adapter, messages are no longer sent with logical addresses of other devices (not supported by kernel CEC driver)
@@ -177,11 +176,6 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 ### 0.1.0 (2021-02-18)
 * add more translations.
 * add more options (poll TV power).
-
-### 0.0.8 (2021-02-14)
-* Switched from unmaintained dependency to own code to control cec-monitor binary.
-* Swtiched from event-stream to readline.
-* Probably fixed missed incomming events.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

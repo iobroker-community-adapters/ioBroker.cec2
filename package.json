@@ -1,6 +1,6 @@
 {
   "name": "iobroker.cec2",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Controls HDMI CEC devices form out of ioBroker.",
   "author": "Garfonso <garfonso@mobo.info>",
   "contributors": [
