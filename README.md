@@ -146,29 +146,21 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 -->
 
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (mcm1957) Adapter requires node.js >= 20 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
-- (mcm1957) Dependencies have been updated
-- (Garfonso) Node.js 26 has been added to the test matrix
-- (Garfonso) Size attributes and i18n flag have been added to jsonConfig
-- (Garfonso) Dependencies have been updated
-- (Garfonso) Adapter timers (setTimeout/setInterval) are used now, so timers are cleaned up on unload
-- (Garfonso) Type checking errors have been fixed
-- (Garfonso) State info.unreach with role indicator.maintenance.unreach has been added to all devices
-- (Garfonso) Translations have been converted to the short i18n format
+- (mcm1957/copilot) BREAKING: Adapter requires node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 - (Garfonso) Fixed: button presses restarted the adapter, buttons are now held and repeated according to CEC spec
+- (Garfonso) Fixed: sending to the active source failed and restarted the adapter, messages are no longer sent with logical addresses of other devices (not supported by kernel CEC driver)
 - (Garfonso) Fixed: volume was parsed wrong, deck status was never parsed, power on/off did not work for logical addresses above 9
 - (Garfonso) Fixed: commands for inactive devices were broadcast to all devices
 - (Garfonso) Fixed: activeSource of other devices was not reset, OSD messages longer than 13 characters
-- (Garfonso) Messages are no longer sent with logical addresses of other devices (not supported by kernel CEC driver), arc is read only now
-- (Garfonso) CEC version emulation was removed
-- (Garfonso) cec-client is restarted if it stops, malformed messages no longer restart the adapter
-- (Garfonso) New options for CEC device and HDMI port, default device type is playback, default poll interval is 60s
+- (Garfonso) cec-client is restarted if it stops, malformed messages and cec-client errors no longer restart the adapter
+- (Garfonso) Setting activeSource to false does nothing anymore, arc is read only now, CEC version emulation was removed
+- (Garfonso) New options for CEC device and HDMI port, default device type for new instances is playback, default poll interval is 60s
+- (Garfonso) State info.unreach with role indicator.maintenance.unreach has been added to all devices
+- (Garfonso) Adapter timers are used now, so timers are cleaned up on unload
 - (Garfonso) CEC communication is now behind an interface to allow other backends (libCEC binding) later
+- (Garfonso) Translations have been converted to the short i18n format, jsonConfig has been updated
+- (Garfonso) Node.js 26 has been added to the test matrix
+- (mcm1957/Garfonso) Dependencies have been updated
 
 ### 0.1.3 (2024-07-04)
 * remove unnecessary files from npm package
