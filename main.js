@@ -289,14 +289,17 @@ class CEC2 extends utils.Adapter {
             return;
         }
 
+        /** @type {Record<string, string> | undefined} */
         let states = undefined;
         if (stateDefinition.valueList) {
-            states = {};
+            /** @type {Record<string, string>} */
+            const valueStates = {};
             Object.keys(stateDefinition.valueList).forEach(key => {
                 if (stateDefinition.valueList && stateDefinition.valueList[key]) {
-                    states[stateDefinition.valueList[key]] = key;
+                    valueStates[stateDefinition.valueList[key]] = key;
                 }
             });
+            states = valueStates;
         }
 
         const id = buildId(device, stateDefinition);
@@ -737,7 +740,8 @@ class CEC2 extends utils.Adapter {
                     value = !!data.data.val;
                 }
                 if (stateDef.parse) {
-                    value = stateDef.parse(data);
+                    //no parsedData -> data is a message from the backend.
+                    value = stateDef.parse(/** @type {import('./lib/cec-protocol').CecMessage} */ (data));
                 } else if (stateDef.type === 'string' && data.data) {
                     value = data.data.str;
                 }
