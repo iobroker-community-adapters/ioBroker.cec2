@@ -1,7 +1,8 @@
 {
-    "eslint.enable": true,
     "editor.formatOnSave": true,
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[javascript][typescript]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
     "json.schemas": [
         {
             "fileMatch": [
