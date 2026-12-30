@@ -140,6 +140,9 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
+
 <!--
 	PLACEHOLDER for next version:
 	### __WORK IN PROGRESS__
