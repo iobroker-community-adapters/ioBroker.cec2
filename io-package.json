@@ -145,6 +145,11 @@
     "mode": "daemon",
     "type": "multimedia",
     "compact": true,
+    "messagebox": true,
+    "supportedMessages": {
+      "custom": true,
+      "help": true
+    },
     "connectionType": "local",
     "dataSource": "push",
     "plugins": {

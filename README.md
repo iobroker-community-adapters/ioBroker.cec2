@@ -134,6 +134,23 @@ sudo usermod -a -G video iobroker
 * HDMI port: HDMI port of the TV (or receiver) the adapter is connected to. Only needed if the physical address can not be detected automatically. 0 for autodetect.
 * prevent unnamed devices: Sometimes devices are not reporting their name in certain situations (for example Nintendo Switch won't report its name when in standby but announce itself). In this situations the adapter might create a duplicate of the device under it's physical address (i.e. for numbers). You can enable this option to prevent it.  
 
+## Messages for scripts and AI agents
+
+The adapter answers the `tv` commands of the [ioBroker shared commands](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/sharedcommands.md):
+
+* `getInputs {}` = list the TV and all known devices with their HDMI port
+* `setInput {input}` = switch the TV to a device or port, `input` is a name or id from `getInputs`, a port (`HDMI3` or `3`) or a physical address
+* `power {on, device?}` = switch a device on or off, default is the TV
+* `remote {key, device?, seconds?}` = press a key of the remote control, default is the TV (or the audio system for volume keys)
+* `help {}` = describes all commands with parameters and answers
+
+```js
+sendTo('cec2.0', 'setInput', { input: 'PlayStation 5' }, answer => log(JSON.stringify(answer)));
+```
+
+`setInput` and `power` wait for a confirmation on the CEC bus. The answer is `{ok: true}` if it was confirmed,
+`{ok: true, pending: true}` if the command was sent but no device confirmed it (not all devices do) and `{error, reason}` if it failed.
+
 ## Script examples:
 
 See [example Scripts](doc/ExampleScripts.md) for some example scripts that help with / repair multimedia setups.
@@ -142,6 +159,8 @@ See [example Scripts](doc/ExampleScripts.md) for some example scripts that help 
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.22.2 now
+- (Garfonso) Messages getInputs, setInput, power and remote have been added (shared tv commands), message help describes them for scripts and AI agents
+- (Garfonso) Fixed: states info.active and info.unreach were not reset on start for devices renamed by the user
 
 <!--
 	PLACEHOLDER for next version:

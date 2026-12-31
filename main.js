@@ -50,6 +50,7 @@ const utils = require('@iobroker/adapter-core');
 const CEC = require('./lib/cec-constants');
 const CECMonitor = require('./lib/cec-monitor');
 const protocol = require('./lib/cec-protocol');
+const MessageHandler = require('./lib/messages');
 const fs = require('node:fs').promises;
 const fsConstants = require('node:fs').constants;
 const stateDefinitions = /** @type {Record<string, stateDefinition>} */ (require('./lib/stateDefinitions'));
@@ -211,7 +212,7 @@ class CEC2 extends utils.Adapter {
         });
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
-        // this.on('message', this.onMessage.bind(this));
+        this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
 
         /**
@@ -246,6 +247,14 @@ class CEC2 extends utils.Adapter {
             didPoll: {},
         };
         this.devices.push(this.globalDevice);
+
+        this.messageHandler = new MessageHandler({
+            getNamespace: () => this.namespace,
+            getCec: () => this.cec,
+            getDevices: () => this.devices,
+            getDisplayNames: () => this.getDisplayNames(),
+            timers: this,
+        });
     }
 
     /**
@@ -996,23 +1005,8 @@ class CEC2 extends utils.Adapter {
                     existingDevice.createdStates.push(defString);
                 }
             }
-            if (device.common.name !== 'Global') {
-                const commonName = device.common.name;
-                const name =
-                    typeof commonName === 'string'
-                        ? commonName
-                        : commonName.en ||
-                          commonName.de ||
-                          commonName.uk ||
-                          commonName.es ||
-                          commonName.ru ||
-                          commonName.fr ||
-                          commonName.it ||
-                          commonName.nl ||
-                          commonName.pl ||
-                          commonName.pt ||
-                          commonName['zh-cn'] ||
-                          existingDevice.name;
+            if (getDeviceIdFromId(id) !== 'Global') {
+                const name = getDeviceIdFromId(id); //not common.name, users can change that.
                 await this.setStateChangedAsync(buildId(name, stateDefinitions.active), false, true);
                 await this.setStateChangedAsync(buildId(name, stateDefinitions.unreach), true, true);
             }
@@ -1148,22 +1142,38 @@ class CEC2 extends utils.Adapter {
         }
     }
 
-    // /**
-    //  * Some message was sent to this instance over message box. Used by email, pushover, text2speech, ...
-    //  * Using this method requires "common.message" property to be set to true in io-package.json
-    //  * @param {ioBroker.Message} obj
-    //  */
-    // onMessage(obj) {
-    // 	if (typeof obj === 'object' && obj.message) {
-    // 		if (obj.command === 'send') {
-    // 			// e.g. send email or pushover or whatever
-    // 			this.log.info('send command');
+    /**
+     * Get the names of all device objects, might have been changed by the user.
+     *
+     * @returns {Promise<Record<string, string>>} display name by device name (last part of id)
+     */
+    async getDisplayNames() {
+        /** @type {Record<string, string>} */
+        const names = {};
+        for (const device of await this.getDevicesAsync()) {
+            const name = device.common.name;
+            names[getDeviceIdFromId(device._id)] =
+                typeof name === 'string' ? name : name?.[this.language || 'en'] || name?.en || '';
+        }
+        return names;
+    }
 
-    // 			// Send response in callback if required
-    // 			if (obj.callback) this.sendTo(obj.from, obj.command, 'Message received', obj.callback);
-    // 		}
-    // 	}
-    // }
+    /**
+     * Some message was sent to this instance over message box, see lib/help.js for supported commands.
+     *
+     * @param {ioBroker.Message} obj - the message
+     * @returns {Promise<void>}
+     */
+    async onMessage(obj) {
+        if (!obj || typeof obj !== 'object' || !obj.command) {
+            return;
+        }
+        this.log.debug(`Message ${obj.command} from ${obj.from}: ${JSON.stringify(obj.message)}`);
+        const answer = await this.messageHandler.handle(obj.command, obj.message);
+        if (obj.callback) {
+            this.sendTo(obj.from, obj.command, answer, obj.callback);
+        }
+    }
 }
 
 if (require.main !== module) {
