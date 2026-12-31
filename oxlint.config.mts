@@ -4,13 +4,11 @@ export default {
     ...config,
     // files to exclude from linting
     ignorePatterns: [
-        '.dev-server/',
-        '.vscode/',
-        'admin/',
-        'build/',
-        'test/',
-        '*.test.js',
-        '*.config.mts',
+        ...config.ignorePatterns,
+        '/admin/',
+        '/test/',
+        '/*.config.*',
+        '/*.test.js',
         '**/adapter-config.d.ts',
     ],
 };
